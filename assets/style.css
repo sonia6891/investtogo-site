@@ -1,4 +1,4 @@
-/* 投資袋著走 官網：純靜態，沒有外部字型、沒有追蹤碼。顏色取自 App 的「黑金」外觀主題（PocketCore skins.json） */
+/* 存股獸 官網：純靜態，沒有外部字型、沒有追蹤碼。顏色取自 App 的「黑金」外觀主題（PocketCore skins.json） */
 :root {
   --page: #1a1a1d;
   --page-2: #141416;
@@ -129,6 +129,26 @@ footer a { color: var(--ink); }
 .doc ul { padding-left: 22px; }
 .doc a { overflow-wrap: anywhere; }
 
+/* 首屏影片（30 秒短片，靜音循環） */
+.free { color: var(--gold); font-weight: 800; margin: -40px 0 56px; }
+.reel { justify-self: center; width: min(320px, 100%); padding-bottom: 56px; }
+.reel video { width: 100%; height: auto; display: block; border-radius: 34px; border: 8px solid #050506;
+  box-shadow: 0 0 0 2px var(--line), 0 24px 60px rgba(242, 182, 50, 0.18); background: #18181b; }
+
+/* 玩法：一張圖＋一段字，左右交錯 */
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.row + .row { margin-top: 56px; }
+.row.flip .pic { order: 2; }
+.row .pic img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.row .pic.duo { display: grid; grid-template-columns: 0.62fr 1fr; gap: 14px; align-items: center; }
+.row .txt h2 { text-align: left; }
+.row .txt p { color: var(--sub); font-size: 18px; margin: 0 0 12px; }
+.row .txt p.small { font-size: 14px; border-left: 3px solid var(--gold); padding-left: 12px; }
+.step { display: inline-block; color: #1a1a1d; background: var(--gold); font-weight: 900; font-size: 14px; border-radius: 999px; padding: 3px 12px; margin-bottom: 10px; }
+.h2ish { font-size: clamp(22px, 3.2vw, 30px); line-height: 1.3; margin: 0 0 10px; font-weight: 900; }
+.h2ish em { font-style: normal; color: var(--gold); }
+img.wide { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); }
+
 /* 平板 */
 @media (max-width: 900px) {
   .grid { grid-template-columns: 1fr 1fr; }
@@ -151,6 +171,13 @@ footer a { color: var(--ink); }
   .card { display: grid; grid-template-columns: 72px 1fr; gap: 0 14px; align-items: center; padding: 16px; }
   .card img { height: 80px; width: 72px; object-fit: contain; margin: 0; grid-row: span 2; }
   .shots img { width: 200px; }
+  .free { margin: -12px 0 20px; }
+  .reel { width: min(260px, 72%); padding-bottom: 40px; }
+  .row { grid-template-columns: 1fr; gap: 20px; }
+  .row.flip .pic { order: 0; }
+  .row .txt { text-align: center; }
+  .row .txt h2 { text-align: center; }
+  .row .txt p.small { text-align: left; }
   .plans { gap: 34px; }
   footer .wrap { flex-direction: column; align-items: flex-start; }
 }
