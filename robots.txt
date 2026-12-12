@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://investtogo.pocketjoystudio.com/sitemap.xml
