@@ -11,6 +11,7 @@
 - 首頁和功能總覽用 `assets/v2.css`（2026-12 改版，版面同「喵的，又要上班了」官網，顏色照黑金主題）；隱私、支援和三篇存股文章仍用 `assets/style.css`。`assets/style.css` 的顏色取自 App 的「黑金」外觀主題（`PocketCore/Sources/PocketCore/Resources/skins.json`）；沒有外部字型、沒有追蹤碼、不需要 build。
 - 截圖是 App repo `marketing/appstore/` 的商店圖縮小成 600 寬 JPEG；圖示是 `App/Assets.xcassets/Skins/blackgold/` 的 3D 圖；`mascot.webp` 是 `App/Assets.xcassets/Mascot.imageset`，`card-*.webp` 是 `App/Assets.xcassets/Characters/` 的 0050、00878、00919 角色圖，都縮小轉成 WebP。商店圖換新時這裡也要換。
 - 隱私權政策、支援頁的文字是從 `sonia6891/etftogo` repo 原封不動搬過來的（2026-11-14 版），只換了外框樣式。要改政策內容時，App 裡的隱私權連結（`App/Membership/MemberView.swift` 的 `MemberView.privacy`）和商店說明的網址也要一起改成這裡。
+- 搜尋用：每頁的常見問題和頁首的 `FAQPage` JSON-LD 內容要一模一樣；`llms.txt` 是給 AI 搜尋讀的純文字簡介，只寫 App 裡查得到的事實。
 - 使用條款用 Apple 標準許可協議（和支援頁、商店說明一致）。聯絡管道是 GitHub 問題回報頁。
 
 ## 數字從哪裡來
@@ -22,7 +23,7 @@
 | 五套外觀主題（黑金、像素、縫線、手繪、收成） | `PocketCore/Sources/PocketCore/Resources/skins.json`、`marketing/listing/description.txt` |
 | 會員七項功能 | `PocketCore/Sources/PocketCore/Models/MemberFeature.swift`、`marketing/listing/description.txt` |
 
-App 改價時，`index.html` 的方案區和 `features.html` 的常見問題（含 JSON-LD）要一起改。
+App 改價時，`index.html` 的方案區、常見問題和 JSON-LD（`MobileApplication` 的 `offers`、`FAQPage`），`features.html` 的常見問題（含 JSON-LD），還有 `llms.txt` 要一起改。
 
 ## App 上架後要改的地方
 
